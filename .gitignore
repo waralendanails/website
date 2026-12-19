@@ -15,3 +15,6 @@ node_modules/
 .idea/
 
 .claude/
+
+# Full-size illustration masters (the site uses src/przyprawnik/assets/img)
+botanical-hires/

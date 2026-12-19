@@ -1,0 +1,209 @@
+/* Przyprawnik australijski. Samodzielny arkusz, ładowany tylko na /przyprawnik, /skladniki i /przepisy. */
+
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300 700; font-display: swap; src: url(fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 300 700; font-display: swap; src: url(fonts/cormorant-garamond-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url(fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url(fonts/cormorant-garamond-latin-ext-wght-italic.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: "Lora"; font-weight: 400 700; font-display: swap; src: url(fonts/lora-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Lora"; font-weight: 400 700; font-display: swap; src: url(fonts/lora-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+@font-face { font-family: "Lora"; font-weight: 400 700; font-display: swap; src: url(fonts/lora-symbols-wght-normal.woff2) format("woff2"); unicode-range: U+2150-218F; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonts/lora-latin-wght-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonts/lora-latin-ext-wght-italic.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB; }
+
+:root {
+  --pa-sepia: #48281D;
+  --pa-charcoal: #353330;
+  --pa-muted: #756254;
+  --pa-rule: #AF9986;
+  --pa-paper: #FAF8F3;
+  --pa-wash: #F1EBE2;
+  --pa-faint-rule: #D9CBBE;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --text: "Lora", Georgia, "Times New Roman", serif;
+  color-scheme: only light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--pa-paper); color: var(--pa-charcoal); font: 400 1.0625rem/1.62 var(--text); font-variant-numeric: lining-nums; overflow-wrap: break-word; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+main { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+main:focus { outline: none; }
+
+a { color: var(--pa-sepia); text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: var(--pa-rule); text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--pa-sepia); outline-offset: 3px; }
+
+h1, h2, h3 { color: var(--pa-sepia); font-family: var(--display); font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.375rem, 1.6rem + 3.4vw, 4rem); }
+h2 { font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.25rem); }
+h3 { font-size: clamp(1.5rem, 1.4rem + .5vw, 1.75rem); }
+h4 { margin: 1.35rem 0 .3rem; color: var(--pa-sepia); font: 700 .9375rem/1.35 var(--text); }
+.entry h4, .product h4 { font-size: .875rem; letter-spacing: .03em; text-transform: uppercase; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 0; padding: .75rem 1rem; background: var(--pa-paper); z-index: 1; }
+.skip:focus { left: 0; }
+.en { color: var(--pa-muted); font-style: italic; font-size: .9375rem; }
+.latin { color: var(--pa-muted); font: italic 500 1.25rem/1.3 var(--display); }
+.subtitle, .sub { color: var(--pa-muted); font: italic 500 1.375rem/1.3 var(--display); text-wrap: balance; }
+.prose { max-width: 42.5rem; margin-inline: auto; }
+.plate { mix-blend-mode: multiply; }
+
+.ornament { display: flex; align-items: center; justify-content: center; gap: .9rem; margin: 1.1rem auto; color: var(--pa-sepia); }
+.ornament::before, .ornament::after { content: ""; width: 5.5rem; height: 1px; background: currentColor; opacity: .75; }
+.ornament span { width: .5rem; height: .5rem; background: currentColor; transform: rotate(45deg); }
+
+/* Nawigacja i stopka */
+.masthead ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(.9rem, 4vw, 2.25rem); padding: .5rem .75rem; }
+.masthead a { display: block; padding: .6rem 0; font-size: .9375rem; text-decoration: none; }
+.masthead a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.masthead a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--pa-sepia); text-underline-offset: .4em; }
+.colophon { margin-top: 4rem; padding: 0 1.25rem 2.5rem; text-align: center; font-size: .9375rem; font-style: italic; color: var(--pa-muted); }
+.colophon p + p { margin-top: .5rem; }
+.colophon a { display: inline-block; padding: .5rem; }
+
+/* Strona tytułowa */
+.frontispiece { max-width: 46rem; margin: .25rem auto 0; padding: 5px; border: 1.5px solid var(--pa-sepia); }
+.frame { position: relative; padding: .6rem 1.1rem 1.1rem; border: 1px solid var(--pa-sepia); text-align: center; }
+.frame h1 { margin-top: .25rem; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(2rem, 1.1rem + 4.6vw, 3.75rem); line-height: 1.08; }
+.frame .subtitle { margin-top: .6rem; color: var(--pa-charcoal); }
+.frame .ornament { margin: .7rem auto; }
+.plate-front { width: 100px; margin: 0 auto; }
+.dedication { max-width: 30rem; margin: 0 auto; color: var(--pa-sepia); font-style: italic; text-wrap: balance; }
+.chapters { max-width: 46rem; margin: .25rem auto 0; }
+.chapter { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; padding: .8rem .25rem; border-bottom: 1px solid var(--pa-rule); color: var(--pa-charcoal); text-decoration: none; }
+.chapter-text > span { display: block; }
+.chapter-title { margin-bottom: .25rem; color: var(--pa-sepia); font: 700 1.625rem/1.1 var(--display); }
+.go { margin-top: .4rem; color: var(--pa-sepia); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--pa-rule); text-underline-offset: .25em; }
+.chapter:hover { background: var(--pa-wash); }
+.chapter:hover .go { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+
+/* Kompas smaków */
+.kompas, .duets { max-width: 56rem; margin: 2.5rem auto 0; }
+.kompas > h2, .kompas > .sub { text-align: center; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 2rem; margin: 1rem 0; }
+.dot, .ring { display: inline-block; width: .8rem; height: .8rem; border: 1.5px solid var(--pa-sepia); border-radius: 50%; vertical-align: -.05em; }
+.dot { background: var(--pa-sepia); }
+.kompas-table { display: none; table-layout: fixed; width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--pa-sepia); }
+.kompas-table th, .kompas-table td { position: relative; padding: .7rem .4rem; border-bottom: 1px solid var(--pa-rule); text-align: center; }
+.kompas-table thead th { border-color: var(--pa-sepia); color: var(--pa-sepia); font-size: .9375rem; }
+.kompas-table tbody th { width: 36%; text-align: left; line-height: 1.35; }
+.kompas-table .en { display: block; font-weight: 400; }
+.kompas-list > li { padding: 1rem 0; border-top: 1px solid var(--pa-rule); }
+.kompas-list h3 { font: 700 1.0625rem/1.4 var(--text); }
+.kompas-list dl { margin-top: .35rem; }
+.kompas-list dl div { display: flex; gap: .65rem; }
+.duets dl { margin-top: 1rem; border-bottom: 1px solid var(--pa-rule); }
+.duets dl div { padding: .8rem 0; border-top: 1px solid var(--pa-rule); }
+.duets dt { color: var(--pa-sepia); font-weight: 700; }
+
+/* Wspólne: nagłówek strony, spis treści, ramki */
+.page-head { padding: 1.5rem 0 2rem; text-align: center; }
+.page-head .subtitle { margin-top: .5rem; }
+.page-head .prose { text-align: left; }
+.toc { max-width: 56rem; margin: 0 auto; padding: 1.5rem 0; border-block: 1px solid var(--pa-sepia); }
+.toc h2 { font-size: 1.75rem; margin-bottom: .5rem; }
+.toc h3 { margin: 1rem 0 .15rem; font: 700 .9375rem/1.4 var(--text); }
+.toc li { border-bottom: 1px solid var(--pa-faint-rule); }
+.toc li a { display: block; padding: .5rem 0; text-decoration: none; line-height: 1.4; }
+.toc li a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.section-title { margin: 4rem 0 0; text-align: center; }
+.aside { margin-top: 1.5rem; padding: .9rem 1.1rem 1rem; border: 1px solid var(--pa-rule); }
+.aside h4 { margin-top: 0; }
+.note { margin-top: .5rem; color: var(--pa-muted); font-size: .9375rem; }
+.sources { max-width: 56rem; margin: 4rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--pa-sepia); font-size: .9375rem; }
+.sources h2 { font-size: 1.75rem; margin-bottom: .5rem; }
+.sources ul { margin: .75rem 0; }
+.sources li { padding: .3rem 0; }
+
+/* Atlas */
+.entry { padding: 2.5rem 0; border-bottom: 1px solid var(--pa-rule); }
+.entry:last-of-type { border-bottom: 0; }
+.entry-plate .plate { width: min(70vw, 320px); margin: 0 auto 1rem; }
+.entry-body { max-width: 42.5rem; }
+.entry-text .entry-body { margin-inline: auto; }
+.entry h3 { font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.25rem); }
+.entry h4 + p + p { margin-top: .75rem; }
+.entry ul li, .familiar ul li { margin-top: .35rem; padding-left: 1rem; text-indent: -1rem; }
+.entry ul li::before, .familiar ul li::before { content: "– "; color: var(--pa-muted); }
+.familiars { display: grid; gap: 2rem; margin-top: 1.5rem; }
+.familiar { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-start; }
+.familiar .plate { width: 9rem; }
+.familiar > div { flex: 1 1 15rem; }
+.familiar p:not([class]) { margin: .5rem 0; }
+.products { display: grid; gap: 0 2.5rem; margin-top: 1.5rem; }
+.product { padding: 1.5rem 0; border-top: 1px solid var(--pa-rule); }
+.product header + p { margin-top: .5rem; }
+.product h3 { line-height: 1.15; }
+.more { margin-top: .75rem; }
+.more a { display: inline-block; padding: .3rem 0; margin-right: 1.25rem; }
+
+/* Przepisy */
+.spice-index li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem; }
+.toc .spice-index a { font-weight: 700; }
+.spice-index .en { padding-bottom: .4rem; }
+details { margin-top: 1.25rem; }
+summary { padding: .5rem 0; color: var(--pa-sepia); font-weight: 700; cursor: pointer; }
+.spice { margin-top: 4.5rem; }
+.spice-head { padding-bottom: 1.25rem; border-bottom: 1.5px solid var(--pa-sepia); text-align: center; }
+.no { display: flex; align-items: center; justify-content: center; gap: 1rem; color: var(--pa-sepia); font: 700 1.375rem/1.4 var(--display); font-variant-numeric: oldstyle-nums; }
+.no::before, .no::after { content: ""; width: 4.5rem; height: 1px; background: currentColor; }
+.spice-head h2 { font-size: clamp(2rem, 1.6rem + 1.8vw, 2.75rem); }
+.recipe { max-width: 56rem; margin: 0 auto; padding: 2.25rem 0; border-bottom: 1px solid var(--pa-rule); }
+.origin { color: var(--pa-muted); font-size: .875rem; }
+.recipe h3 { font-size: clamp(1.75rem, 1.55rem + .9vw, 2.125rem); font-style: italic; }
+.meta { color: var(--pa-muted); font-style: italic; }
+.lead { max-width: 42.5rem; margin-top: .6rem; }
+.ingredients li { position: relative; padding: .2rem 0 .2rem 1.1rem; }
+.ingredients li::before { content: ""; position: absolute; left: .1rem; top: .85em; width: .33rem; height: .33rem; border-radius: 50%; background: var(--pa-sepia); }
+.recipe ol { padding-left: 1.4rem; }
+.recipe ol li { padding: .2rem 0 .35rem .25rem; }
+.recipe ol li::marker { color: var(--pa-sepia); font-weight: 700; }
+.tip { margin-top: .6rem; padding-left: 1rem; border-left: 1px solid var(--pa-rule); font-style: italic; }
+.tags { margin-top: 1.1rem; font-size: .9375rem; color: var(--pa-muted); }
+.experiments { max-width: 56rem; margin: 2rem auto 0; }
+.experiment { margin-top: 1rem; }
+.experiment h4 { font-size: 1.0625rem; }
+
+@media (min-width: 620px) {
+  main { padding-inline: 2rem; }
+  .toc-cols, .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+  .products-single { grid-template-columns: 1fr 1fr; }
+  .spice-index li { flex-wrap: nowrap; justify-content: space-between; }
+  .spice-index .en { padding: 0; text-align: right; }
+}
+@media (min-width: 700px) {
+  .frame { padding: 1.75rem 3rem 2.25rem; }
+  .plate-front { width: 210px; }
+  .frame .subtitle { font-size: 1.625rem; }
+  .chapters { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; max-width: 56rem; margin-top: 1.5rem; }
+  .chapter { grid-template-columns: 1fr; justify-items: center; align-content: start; text-align: center; padding: 1.25rem; border: 0; }
+  .chapter .plate { width: 11rem; }
+  .chapter-title { font-size: 1.875rem; }
+  .kompas-table { display: table; }
+  .kompas-list { display: none; }
+  .duets dl div { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+  .recipe-cols { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem; }
+}
+@media (min-width: 900px) {
+  .entry { display: grid; grid-template-columns: 340px minmax(0, 42.5rem); gap: 3.5rem; padding: 3.5rem 0; }
+  .entry-text { display: block; }
+  .entry-text .entry-body { margin: 0 0 0 calc(340px + 3.5rem); }
+  .entry-plate { position: sticky; top: 2rem; align-self: start; }
+  .entry-plate .plate { width: 340px; margin: 0; }
+  .familiars { grid-template-columns: 1fr 1.4fr; }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; font-size: 10.5pt; line-height: 1.45; }
+  .masthead, .skip, .toc, .tags, .chapters, .sources { display: none; }
+  main { max-width: none; padding: 0; }
+  a { text-decoration: none; }
+  .recipe, .experiment, .product { break-inside: avoid; }
+  .recipe-cols { display: grid; grid-template-columns: 2fr 3fr; gap: 8mm; }
+  .spice-head, h3, h4 { break-after: avoid; }
+}

@@ -16,6 +16,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, copyFileSync, existsSync, statSync } from 'fs';
 import { join, basename } from 'path';
+import { buildPrzyprawnik } from './src/przyprawnik/build.js';
 
 function copyDir(src, dest) {
   mkdirSync(dest, { recursive: true });
@@ -189,5 +190,8 @@ if (existsSync('./pets.css')) {
   copyFileSync('./pets.css', join(DIST, 'pets.css'));
   console.log('  ✓ pets.css (copied from root)');
 }
+
+// Unlisted companion pages (/przyprawnik, /skladniki, /przepisy): own layout, CSS and assets
+buildPrzyprawnik(DIST);
 
 console.log(`\nBuilt ${pages.length} pages → dist\n`);

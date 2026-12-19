@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.js",
-    "watch": "node --watch build.js"
+    "watch": "node --watch build.js",
+    "preview": "node preview.js"
   }
 }
